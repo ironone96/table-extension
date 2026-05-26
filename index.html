@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Table Excel Exporter — Chrome Extension</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f8;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 16px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      max-width: 640px;
+      width: 100%;
+      padding: 48px 40px;
+      text-align: center;
+    }
+
+    .icon { font-size: 56px; margin-bottom: 16px; }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1d6f42;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 36px;
+      line-height: 1.5;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #1d6f42;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s;
+      margin-bottom: 12px;
+    }
+    .download-btn:hover { background: #155232; }
+    .download-btn svg { flex-shrink: 0; }
+
+    .version-note {
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 48px;
+    }
+
+    .steps {
+      text-align: left;
+      border-top: 1px solid #eee;
+      padding-top: 36px;
+    }
+
+    .steps h2 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: #1d6f42;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .step-body { font-size: 14px; line-height: 1.6; color: #444; }
+    .step-body strong { color: #1a1a1a; }
+    .step-body code {
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">📊</div>
+    <h1>Table Excel Exporter</h1>
+    <p class="subtitle">
+      Chrome-расширение для выгрузки деклараций ДТ в Excel<br>
+      с сайта keden.kgd.gov.kz
+    </p>
+
+    <a
+      class="download-btn"
+      href="https://github.com/ironone96/table-extension/archive/refs/heads/main.zip"
+      download
+    >
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 2v10m0 0l-3-3m3 3l3-3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 14v1a2 2 0 002 2h10a2 2 0 002-2v-1" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Скачать ZIP
+    </a>
+
+    <p class="version-note">v1.0.0 · Manifest V3</p>
+
+    <div class="steps">
+      <h2>Как установить</h2>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          Нажмите <strong>«Скачать ZIP»</strong> выше и распакуйте архив в любую папку.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          Откройте Chrome и перейдите по адресу <code>chrome://extensions/</code>.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          Включите <strong>«Режим разработчика»</strong> (переключатель в правом верхнем углу).
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          Нажмите <strong>«Загрузить распакованное»</strong> и выберите папку
+          <code>table-extension-main</code> (там, где лежит <code>manifest.json</code>).
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          Откройте <strong>журнал деклараций</strong> на keden.kgd.gov.kz —
+          в правом нижнем углу появится кнопка <strong>«⬇ Выгрузить Excel»</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
