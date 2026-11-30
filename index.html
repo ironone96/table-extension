@@ -133,7 +133,14 @@
       Скачать ZIP
     </a>
 
-    <p class="version-note">v1.0.0 · Manifest V3</p>
+    <p class="version-note">v<span id="ext-version">1.1.0</span> · Manifest V3</p>
+    <script>
+      // Версия берётся из manifest.json, чтобы не править страницу при каждом релизе
+      fetch("manifest.json", { cache: "no-cache" })
+        .then(r => r.ok ? r.json() : null)
+        .then(m => { if (m?.version) document.getElementById("ext-version").textContent = m.version; })
+        .catch(() => {});
+    </script>
 
     <div class="steps">
       <h2>Как установить</h2>
@@ -171,7 +178,7 @@
         <div class="step-num">5</div>
         <div class="step-body">
           Откройте <strong>журнал деклараций</strong> на keden.kgd.gov.kz —
-          в правом нижнем углу появится кнопка <strong>«⬇ Выгрузить Excel»</strong>.
+          в левом нижнем углу появится кнопка <strong>«⬇ Выгрузить Excel»</strong>.
         </div>
       </div>
     </div>

@@ -36,7 +36,7 @@ https://github.com/ironone96/table-extension/archive/refs/heads/main.zip
 
 ### Шаг 5 — Готово
 
-Откройте [журнал деклараций](https://keden.kgd.gov.kz/declarations/journal) — в правом нижнем углу появится кнопка **«⬇ Выгрузить Excel»**.
+Откройте [журнал деклараций](https://keden.kgd.gov.kz/declarations/journal) — в левом нижнем углу появится кнопка **«⬇ Выгрузить Excel»**.
 
 ## Использование
 
