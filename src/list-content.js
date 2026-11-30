@@ -110,12 +110,34 @@ function buildVehicleString(singleDoc) {
   return `${qty}:${parts.join("; ")}`;
 }
 
+// Имя участника (person / legal / entrepreneur / нерезидент)
+function partyName(p) {
+  if (!p) return "";
+  const person = p.person ?? p.nonResidentPerson ?? p.entrepreneur;
+  const personName = person?.fullName
+    ?? [person?.lastName, person?.firstName, person?.middleName].filter(Boolean).join(" ");
+  const legal = p.legal ?? p.nonResidentLegal;
+  const legalName = legal?.nameRu ?? legal?.name ?? legal?.shortNameRu ?? legal?.shortName;
+  return (p.counteragentName || personName || legalName || "").trim();
+}
+
+// Графа 54: брокер (сотрудник таможенного представителя) или лицо, заполнившее ДТ
+function getBroker(singleDoc) {
+  if (!singleDoc) return { name: "", company: "" };
+  return {
+    name: partyName(singleDoc.fillerCustomRepresentative) || partyName(singleDoc.fillerDeclarant),
+    company: partyName(singleDoc.customsRepresentativeLegal),
+  };
+}
+
 function buildRow(item, singleDoc, products) {
   const dep = item.departureCountry;
 
   const productDesc = (products ?? [])
     .map((p, i) => `${i + 1}. ${p?.basicInformation?.tnvedVerboseDescription ?? ""}`)
     .join("\n");
+
+  const broker = getBroker(singleDoc);
 
   return {
     "Рег. номер":         item.registrationNumber ?? "",
@@ -128,6 +150,8 @@ function buildRow(item, singleDoc, products) {
     "Дата регистрации":   formatDate(item.registeredDate),
     "Процедура":          item.customsProcedure?.code ?? "",
     "Таможенный пост":    item.customsPost?.nameRu ?? "",
+    "Брокер (гр. 54)":          broker.name,
+    "Таможенный представитель": broker.company,
     "Транспорт":          singleDoc ? buildVehicleString(singleDoc) : "",
     "Товары":             productDesc,
   };

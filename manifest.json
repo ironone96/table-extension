@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Table Excel Exporter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Выгрузка деклараций ДТ в Excel — keden.kgd.gov.kz",
   "permissions": ["activeTab"],
   "host_permissions": [
